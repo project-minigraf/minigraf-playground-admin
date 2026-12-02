@@ -7,8 +7,7 @@ import { kv } from '@vercel/kv'
  * Shape: { 'lesson_completed': { '2026-06-21': 42, '2026-06-20': 31 }, ... }
  */
 export async function getAllEventCounts(): Promise<Record<string, Record<string, number>>> {
-  // Note: kv.keys scans the full keyspace — acceptable for this bounded set of event keys,
-  // but replace with kv.scan for high-cardinality key spaces.
+  // kv.keys scans all keys. Use kv.scan if the KV store grows.
   const keys = await kv.keys('events:*')
   if (keys.length === 0) return {}
 
